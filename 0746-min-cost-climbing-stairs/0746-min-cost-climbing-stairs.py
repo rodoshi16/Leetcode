@@ -3,20 +3,22 @@ class Solution:
         #in: array of costs
         # out: min cost to reach top
 
-        memo = {0: cost[0], 1: cost[1]}
+        prev = cost[0]
+        curr = cost[1]
         n = len(cost)
-        def dp(n):
-            if n in memo:
-                return memo[n]
-            else:
-                for i in range(2, n+1):
-                    num = min(memo[i-1], memo[i-2])
-                    if i < n:
-                        num += cost[i]
-                    memo[i] = num
-                return num
-            
-        return dp(n)
+
+        if n == 0:
+            return prev
+        elif n == 1:
+            return curr
+        else:
+            for i in range(2, n+1):
+                num = min(prev, curr)
+                if i < n:
+                    num += cost[i]
+                prev, curr = curr, num
+        
+            return num
 
 
 
