@@ -1,20 +1,16 @@
 class Solution: 
     def climbStairs(self, n: int) -> int:
+        memo = {1: 1, 2: 2}
 
-        prev = 1
-        curr = 2 
+        def dp(n):
+            if n in memo:
+                return memo[n]
+            else:
+                memo[n] = dp(n-1) + dp(n-2)
+                return memo[n]
+        return dp(n)
+        
 
-        if n == 1:
-            return 1
-        elif n == 2:
-            return 2 
-        else:
-            for i in range(3, n+1):
-                val = curr + prev
-                prev = curr
-                curr = val
-
-            return curr
-            
+        
 
     
