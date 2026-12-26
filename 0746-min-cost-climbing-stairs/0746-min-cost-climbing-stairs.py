@@ -1,14 +1,12 @@
 class Solution:
     def minCostClimbingStairs(self, cost: list[int]) -> int:
-        #in: array of costs
-        # out: min cost to reach top
-
+        
         prev = cost[0]
         curr = cost[1]
-        n = len(cost)
+        n  = len(cost)
 
         if n == 0:
-            return prev
+            return prev 
         elif n == 1:
             return curr
         else:
@@ -17,8 +15,7 @@ class Solution:
                 if i < n:
                     num += cost[i]
                 prev, curr = curr, num
-        
-            return num
+            return curr
 
 
 
