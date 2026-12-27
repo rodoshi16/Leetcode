@@ -1,20 +1,20 @@
 class Solution:
     def rob(self, nums: List[int]) -> int:
-        #choices: rob ith house or dont
-        # multiple branches of starting points
-
+        # max(n-1, i + n-2)
         n = len(nums)
-        dp = [0]* n
-
         if n == 1:
             return nums[0]
+        elif n == 2:
+            return max(nums[1], nums[0])
+        else:
+            prev = nums[0]
+            curr = max(nums[1], nums[0])
+            for i in range(2, n):
+                num = max(curr, prev + nums[i])
+                prev, curr = curr, num
+            return num
 
 
-        dp[0] = nums[0]
-        dp[1] = max(nums[0], nums[1])
 
-        for i in range(2, n):
-            dp[i] = max(dp[i-1], dp[i-2]+ nums[i])
-        return dp[n-1]
+
         
-        return rob(nums)
