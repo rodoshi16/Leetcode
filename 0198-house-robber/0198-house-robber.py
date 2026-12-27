@@ -1,6 +1,5 @@
 class Solution:
     def rob(self, nums: List[int]) -> int:
-        # max(n-1, i + n-2)
         n = len(nums)
         if n == 1:
             return nums[0]
@@ -12,8 +11,7 @@ class Solution:
             for i in range(2, n):
                 num = max(curr, prev + nums[i])
                 prev, curr = curr, num
-            return num
-
+            return curr
 
 
 
