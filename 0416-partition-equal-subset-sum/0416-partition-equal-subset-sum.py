@@ -1,5 +1,6 @@
 class Solution:
     def canPartition(self, nums: List[int]) -> bool:
+        #split arr into 2 subsets such that sum of ele is equal
         total = sum(nums)
 
         if len(nums) == 1 or total % 2 == 1:
@@ -25,9 +26,6 @@ class Solution:
                 dp.add(ele)
         
         return False
-            
-
-
 
 
         
