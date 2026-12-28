@@ -1,31 +1,28 @@
 class Solution:
     def canPartition(self, nums: List[int]) -> bool:
         #split arr into 2 subsets such that sum of ele is equal
+        n = len(nums)
         total = sum(nums)
 
-        if len(nums) == 1 or total % 2 == 1:
-            return False 
+        if n == 1 or total % 2 == 1:
+            return False
         
-        target = total // 2 
+        target = total // 2
 
-        dp = set()
-        dp.add(0)
-
+        r = set()
+        r.add(0)
+    
         for i in range(len(nums)):
             if nums[i] == target:
-                return True
-
+                return True 
+            
             s = set()
-            for ele in dp:
+            for ele in r:
                 n = nums[i] + ele
+                s.add(n)
                 if n == target:
                     return True
-                s.add(n)
-            
             for ele in s:
-                dp.add(ele)
-        
+                r.add(ele)
+            
         return False
-
-
-        
