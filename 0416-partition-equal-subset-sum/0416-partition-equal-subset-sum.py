@@ -1,28 +1,22 @@
 class Solution:
     def canPartition(self, nums: List[int]) -> bool:
-        #split arr into 2 subsets such that sum of ele is equal
-        n = len(nums)
-        total = sum(nums)
+        s = sum(nums)
 
-        if n == 1 or total % 2 == 1:
+        memo = {}
+        if s % 2 != 0:
             return False
-        
-        target = total // 2
+        target = s // 2
 
-        r = set()
-        r.add(0)
-    
-        for i in range(len(nums)):
-            if nums[i] == target:
-                return True 
-            
-            s = set()
-            for ele in r:
-                n = nums[i] + ele
-                s.add(n)
-                if n == target:
+        def backtrack(i, sub, target):
+            if sub == target:
                     return True
-            for ele in s:
-                r.add(ele)
+            elif i == len(nums):
+                return False
+            elif (i, sub) in memo:
+                return memo[(i, sub)]
+
+            memo[(i, sub)] = backtrack(i+1, sub + nums[i], target) or backtrack(i+1, sub, target)
+            return memo[(i, sub)]
             
-        return False
+        return backtrack(0, 0, target)
+
