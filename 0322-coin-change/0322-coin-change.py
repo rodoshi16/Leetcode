@@ -1,11 +1,9 @@
 import math
 class Solution:
     def coinChange(self, coins: List[int], amount: int) -> int:
-       #input: int arr, amount
-       #target: amount, subset of coins
-       # infinite amount of each coin - unbounded knapsack
-
-       # [1,2,5], a = 11
+       #arr of int, amount
+       # out: fewest number of coins to make amount 
+       #knapsack unbounded
 
         dp = [math.inf] * (amount + 1)
         dp[0] = 0
@@ -13,10 +11,8 @@ class Solution:
         for s in range(1, amount+1):
             for num in coins:
                 if num <= s:
-                  dp[s] = min(dp[s], dp[s-num] + 1)
+                    dp[s] = min(dp[s], 1 + dp[s-num])
+        
         if dp[amount] == math.inf:
-            return -1
+            return -1 
         return dp[amount]
-        
-
-        
