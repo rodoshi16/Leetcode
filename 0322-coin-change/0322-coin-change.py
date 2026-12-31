@@ -12,8 +12,8 @@ class Solution:
 
         for s in range(1, amount+1):
             for num in coins:
-                if num < s:
-                  dp[s] = min(dp[s], dp[s-num] + dp[num])
+                if num <= s:
+                  dp[s] = min(dp[s], dp[s-num] + 1)
                 elif num == s:
                     dp[s] = 1
         if dp[amount] == math.inf:
